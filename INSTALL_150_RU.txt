@@ -1,0 +1,8 @@
+Token Simulator
+
+Для публикации на GitHub см. GITHUB_PAGES_RU.md.
+Для локального запуска из папки с index.html выполните
+  python -m http.server 8000
+и откройте http://localhost:8000.
+
+Для проверки анимации жетона откройте token-preview.html через сервер.

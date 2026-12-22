@@ -1,0 +1,55 @@
+#matchQueue.skyRun{display:block;background:linear-gradient(#033892,#28b9ff);backdrop-filter:none;isolation:isolate;transition:none;z-index:2147483000;opacity:0;touch-action:none}
+#matchQueue.skyRun.leave{transition:opacity .54s ease-out;opacity:0!important;pointer-events:none}
+.skyRun .skyPlate,.skyRun .skyFx,.skyRun .skyMist,.skyRun .skyAir{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.skyRun .skyPlate{background:url(assets/skydive.png) center/100% 100%;transform-origin:0 0;will-change:transform}
+.skyRun .skyAir{background:linear-gradient(#00154780,transparent 34%,transparent 76%,#0146a244),radial-gradient(ellipse,transparent 55%,#00136a45)}
+.skyRun .skyActor{position:absolute;left:0;top:0;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 6px #e5ffff) drop-shadow(-6px -6px 14px #43eaff)}
+.skyRun .skyActor canvas{display:block!important;position:static!important;width:100%!important;height:100%!important;pointer-events:none}
+.skyRun .skyTitle{position:absolute;top:7%;width:100%;left:0;pointer-events:none;animation:skyRise .58s both cubic-bezier(.14,.78,.31,1.14)}
+#matchQueue.skyRun h1{font:italic min(7.9vw,8.6vh)/1.14 Deck,sans-serif;letter-spacing:.01em;margin:0;text-shadow:0 .068em #073479,0 .13em .25em #0624548c;transform:skew(-3deg)}
+#matchQueue.skyRun.ready h1{color:#fff074;animation:skyHit .52s both}
+#matchQueue.skyRun time{display:flex;align-items:center;justify-content:center;gap:.55em;font:italic clamp(16px,3.5vmin,32px)/1 Deck,sans-serif;color:white;margin:.55em auto 0;font-variant-numeric:tabular-nums;text-shadow:0 2px #05448c}
+#matchQueue.skyRun time:before,#matchQueue.skyRun time:after{content:"";display:block;width:min(12vw,14vh);height:4px;border:0;margin:0;animation:none;border-radius:3px;background:linear-gradient(90deg,transparent,#bfffff);box-shadow:none}
+#matchQueue.skyRun time:after{transform:scaleX(-1)}
+.skyRun .skySeeking{
+ position:absolute;left:50%;bottom:calc(max(4.5%,env(safe-area-inset-bottom)) + clamp(36px,6.2vmin,54px) + clamp(9px,2.25vh,26px));
+ transform:translateX(-50%);white-space:nowrap;pointer-events:none;
+ font:italic clamp(20px,4vmin,42px)/1.12 Deck,sans-serif;color:#fff;letter-spacing:.012em;
+ text-shadow:0 .075em 0 #06427d,0 .11em .24em #002950,0 0 .5em #003777;
+ -webkit-text-stroke:.07em #0b467f;paint-order:stroke fill;
+ transition:opacity .14s,transform .21s
+}
+.skyRun .skySeeking i{display:inline-block;font-style:inherit;animation:seekWave 1.08s ease-in-out infinite}
+.skyRun .skySeeking i:nth-child(2){animation-delay:.14s}
+.skyRun .skySeeking i:nth-child(3){animation-delay:.28s}
+.skyRun.ready .skySeeking{opacity:0;transform:translate(-50%,.35em) scale(.92)}
+@keyframes seekWave{0%,50%,100%{transform:none;color:white}24%{transform:translateY(-.2em);color:#ffe278}}
+@media(max-height:465px){.skyRun .skySeeking{font-size:17px;bottom:calc(max(4.5%,env(safe-area-inset-bottom)) + 44px)}}
+#matchQueue.skyRun button{position:absolute;bottom:max(4.5%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font:clamp(15px,2.7vmin,23px) Deck;padding:.6em 2.3em;border-radius:.7em;border:2px solid #a5e6ffcc;background:#062d68d9;box-shadow:0 4px 0 #06225595}
+#matchQueue.skyRun button:is(:hover,:focus-visible){background:#1257a0;border-color:white}
+@keyframes skyRise{from{opacity:0;transform:translateY(-55%) scale(.86)}to{opacity:1;transform:none}}
+@keyframes skyHit{0%{transform:scale(.5)}45%{transform:scale(1.13) rotate(-2deg)}100%{transform:scale(1) rotate(-1deg)}}
+
+#spectacleStatus.trialBanner,#eruptionWarning{position:fixed;z-index:39;top:clamp(96px,11.3vh,138px);left:50%;transform:translateX(-50%);display:grid;place-items:center;gap:.28em;min-width:min(38vw,355px);padding:.55em 1.6em .68em;pointer-events:none;border:2px solid #9ceaff;border-radius:17px;color:white;text-align:center;background:linear-gradient(115deg,#16286cee,#05214cee);font:clamp(13px,1.92vmin,19px)/1.1 Deck,system-ui;box-shadow:0 4px 0 #0b2659aa,0 6px 28px #05336d47}
+#spectacleStatus.trialBanner strong,#eruptionWarning strong{font-size:1.32em;color:#ffef90;letter-spacing:.02em}
+#spectacleStatus.trialBanner span,#eruptionWarning span{display:flex;justify-content:center;gap:.46em}
+#spectacleStatus.trialBanner.music{background:linear-gradient(120deg,#442578f2,#182a65ee);border-color:#f3c6ff}
+#spectacleStatus.trialBanner b{display:grid;place-items:center;width:1.82em;aspect-ratio:1;border:1px solid var(--note,#899ddd);border-radius:50%;color:var(--note,#93a7e8);background:#071d43}
+#spectacleStatus.trialBanner b[style]{animation:tileHit .25s ease-out both;box-shadow:inset 0 0 8px var(--note)}
+#spectacleStatus.trialBanner.urgent,#eruptionWarning.danger{border-color:#ffe6a7;background:linear-gradient(100deg,#771636f5,#aa4013f0)}
+#eruptionWarning{border-color:#ffd796;background:linear-gradient(110deg,#49274aef,#58232ef5)}
+#spectacleStatus.trialBanner[hidden],#eruptionWarning[hidden]{display:none}
+body:has(#eruptionWarning:not([hidden])) #spectacleStatus.trialBanner{top:auto;bottom:19%}
+@keyframes tileHit{from{transform:scale(.6)}60%{transform:scale(1.18)}to{transform:scale(1)}}
+@media(max-height:660px),(max-width:690px){
+ #spectacleStatus.trialBanner,#eruptionWarning{padding:.42em .95em;max-width:62vw;min-width:32vw;top:78px;font-size:clamp(10px,2.2vmin,14px);gap:.2em}
+ #spectacleStatus.trialBanner strong,#eruptionWarning strong{font-size:1.15em}
+ #stormHud{top:43px;padding:5px 10px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#spectacleStatus.trialBanner b[style]{animation:none}}
+
+.skyRun .skyMemory{position:absolute;inset:0;pointer-events:none;animation:skyMemory 1s both}
+@keyframes skyMemory{0%,24%{opacity:.76}100%{opacity:0;transform:scale(1.17)}}
+
+
+#matchQueue.skyRun:not(.ready) :is(.skyTitle,.skySeeking,button){z-index:2}

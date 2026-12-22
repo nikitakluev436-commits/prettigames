@@ -1,0 +1,102 @@
+/* Storefront. Scissored views on one transparent canvas line up with their cards. */
+#ward.haven .coinDeck{position:relative;min-width:0;min-height:0}
+#ward.haven .coinDeck .rDeals{width:100%;height:100%}
+#ward.haven #saleViewport,#saleViewport canvas,#giftViewport canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1}
+#ward.haven #saleViewport canvas{filter:drop-shadow(0 .38em .28em #140b4669)}
+#ward.haven .liveOffer .coinModel{position:absolute;inset:6% 0 6% 45%;display:grid;place-items:center;pointer-events:none;container-type:size}
+.coinModel:before,.coinModel:after{content:"";position:absolute;inset:3% 0;background:radial-gradient(ellipse,#fffa,transparent 69%);opacity:.82}
+.coinModel:after{inset:auto 13% 2%;height:13%;border-radius:50%;background:radial-gradient(ellipse,#fff6 10%,#fff1 53%,#fff9 66%,#fff2 69%,transparent 70%);filter:drop-shadow(0 .2em .2em #1a003c)}
+.backupArt{display:block;position:relative;aspect-ratio:1;width:min(83cqw,85cqh);border-radius:24%;overflow:hidden;transform:rotate(-5deg);border:.12em solid #fff9;box-shadow:0 .3em .6em #15133088}
+.backupArt>*{display:block;width:100%;height:100%;object-fit:cover}
+.coinModel.lit .backupArt{display:none}
+#ward.haven .liveOffer .rText{padding:.6em 0 .6em .76em;right:48%;background:linear-gradient(90deg,#1309329c 28%,transparent)}
+#ward.haven .liveOffer .rText b{font-size:clamp(16px,min(1.62vw,3.52vh),52px);max-width:100%;text-wrap:balance;overflow-wrap:normal}
+#ward.haven .liveOffer .rText em{text-align:left;line-height:1.07;font-size:clamp(12px,min(1.21vw,2.4vh),34px);padding:.35em .5em;max-width:96%;text-wrap:balance}
+#ward.haven .liveOffer .rCost{gap:.35em}
+#ward.haven .liveOffer .rCost strong{font-size:1.22em;padding:.21em .45em}
+#ward.haven .liveOffer .rCost s{font-size:.86em}
+#ward.haven .liveOffer.fullPack .rCost s{display:none}
+#ward.haven .liveOffer:before{background:repeating-conic-gradient(from 5deg at 73% 50%,#ffffff15 0deg 7deg,transparent 7deg 16deg)}
+#ward.haven .liveOffer{background:radial-gradient(ellipse at 74% 53%,var(--pop),transparent 65%),linear-gradient(124deg,var(--shade),#1a114b)}
+#ward.haven .liveOffer.fullPack{--pop:#c681ff;--shade:#5d2bb6;--rim:#ffbcfa}
+#ward.haven .liveOffer:hover .coinModel:before{opacity:1;transform:scale(1.13)}
+#ward.haven .focusSet{outline:3px solid #ffd553;outline-offset:-3px}
+#ward.haven .dealHeadline>div{display:flex;align-items:center;gap:.85em}
+#ward.haven .dealHeadline .rPaging .rTurn{padding:0 .47em .11em;min-height:1.53em}
+#ward.haven .giftTeaser{background:radial-gradient(ellipse at 50% 10%,#ffbc51,#8628cf 44%,#20206b 90%);border-color:#ffd867}
+#ward.haven .giftTeaser .bu{animation:floatTreasure 2.25s infinite ease-in-out;filter:drop-shadow(0 .44em .5em #1b0c5e80)}
+@keyframes floatTreasure{0%,100%{transform:rotate(-5deg) translateY(3%)}50%{transform:rotate(4deg) translateY(-5%)}}
+@media(max-width:980px){
+ #ward.haven:not(.narrow) .liveOffer .rText b{font-size:1.81vw}
+ #ward.haven:not(.narrow) .liveOffer .rText em{font-size:1.5vw}
+ #ward.haven:not(.narrow) .liveOffer .rCost strong{font-size:1.8vw}
+ #ward.haven.narrow .dealHeadline h2{font-size:clamp(15px,4.28vw,28px)}
+ #ward.haven.narrow .dealHeadline>div{gap:.32em}
+ #ward.haven.narrow .dealHeadline .rPaging{gap:.18em;font-size:clamp(11px,3vw,18px)}
+ #ward.haven.narrow .dealHeadline .rPaging .rTurn{width:1.8em;padding:0 0 .12em}
+ #ward.haven.narrow .dealHeadline .bright{padding:.5em;font-size:clamp(11px,3.1vw,19px)}
+ #ward.haven.narrow .liveOffer .rText b{font-size:clamp(15px,4.52vw,32px)}
+ #ward.haven.narrow .liveOffer .rText em{font-size:clamp(12px,3.52vw,22px)}
+ #ward.haven.narrow .liveOffer .rCost s{font-size:.82em}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #ward.haven.short .liveOffer .rText{padding:.2em 0 .2em .36em}
+ #ward.haven.short .liveOffer .rText em{font-size:min(1.44vw,2.76vh);padding:.2em .45em}
+ #ward.haven.short .liveOffer .rText b{font-size:min(1.78vw,3.7vh)}
+ #ward.haven.short .liveOffer .rCost strong{font-size:min(1.8vw,3.62vh)}
+}
+/* The SVG stays alive, but leaves the crosshair clear once a decision is available. */
+.keepToken{animation:keepToken .68s cubic-bezier(.17,.84,.17,1) both;transform-origin:50% 0}
+@keyframes keepToken{from{transform:translateX(-50%) scale(1)}to{transform:translate(-50%,1vh) scale(.46)}}
+#tokenChoice[hidden],#dailyScene[hidden]{display:none!important}
+#tokenChoice{position:fixed;inset:auto 0 max(17vh,calc(env(safe-area-inset-bottom) + 22px));z-index:902;display:flex;align-items:stretch;justify-content:center;pointer-events:none;gap:.7em;animation:tokenPrompt .55s ease-out both;font:clamp(15px,min(1.52vw,2.63vh),36px) Deck,system-ui}
+#tokenChoice button{cursor:pointer;pointer-events:auto;display:flex;gap:.58em;align-items:center;justify-content:center;padding:.52em .85em .56em .54em;border:.12em solid #fff6aa;background:linear-gradient(155deg,#fff598,#ffbe23);border-radius:.85em;box-shadow:0 .17em #ac5610,0 .4em 1.5em #061a485e;font:inherit;color:#31183b;touch-action:manipulation}
+#tokenChoice button:last-child{background:linear-gradient(155deg,#184986f7,#071533f0);border-color:#82d6ef;color:white;box-shadow:0 .17em #061533,0 .4em 1.5em #061a485e}
+#tokenChoice kbd{font:900 .81em system-ui;color:white;padding:.44em .63em;border:1px solid #84c6ff;border-radius:.54em;background:linear-gradient(#254883,#142955);box-shadow:0 .14em #031237;letter-spacing:.03em}
+#tokenChoice button:last-child kbd{background:linear-gradient(#f4fbff,#99dfff);color:#142443;box-shadow:0 .14em #537fad}
+#tokenChoice button:hover{filter:brightness(1.13);transform:translateY(-2px)}
+@keyframes tokenPrompt{from{opacity:0;transform:translateY(1.5em)}to{opacity:1;transform:translateY(0)}}
+@media (max-aspect-ratio:4/5){#tokenChoice{bottom:24%;font-size:clamp(12px,3.5vw,20px);gap:.56em;padding:0 .68em}#tokenChoice button{flex-direction:column;flex:1;padding:.52em}#tokenChoice kbd{display:none}.keepToken{transform-origin:50% 0}}
+@media(pointer:coarse){#tokenChoice kbd{display:none}}
+@media (max-height:480px){#tokenChoice{font-size:clamp(12px,3.45vh,16px);bottom:25%}}
+/* Free chest */
+#dailyScene{position:fixed;inset:0;z-index:2040;background:radial-gradient(ellipse at 50% 47%,#39def5 0%,#086fe0 42%,#152677 78%,#141047);display:grid;place-items:center;isolation:isolate;overflow:hidden;font:clamp(16px,min(2vw,3.5vh),44px)/1.12 Deck,system-ui;color:white;touch-action:manipulation}
+#dailyScene .giftBeams{position:absolute;top:50%;left:50%;width:170vmax;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(#ffffff1c 0deg 7deg,transparent 7deg 18deg);mask-image:radial-gradient(closest-side,#000,transparent);animation:rSun 31s linear infinite}
+#dailyScene h1{font:clamp(28px,min(5.4vw,8vh),99px)/1.02 Deck,system-ui;color:#fff;text-shadow:0 .09em #211364,0 .16em .34em #11094277;margin:0;text-align:center}
+#dailyScene.chestOpening h1{position:absolute;top:8%;animation:rRise .4s backwards}
+#dailyScene button{border-radius:.8em;font:inherit;border:.11em solid #fff39c;background:linear-gradient(#fff8a6,#ffcf2d 75%,#ffaa18);color:#401c13;box-shadow:0 .23em #b8660b,0 .52em 1.2em #07053965;padding:.62em 1.62em;cursor:pointer}
+#dailyScene button:hover{transform:translateY(-.14em);filter:brightness(1.08)}
+#dailyScene .skipGift,#dailyScene .giftButtons button:not(:last-child){color:white;border-color:#86ddff;background:linear-gradient(#218fe9,#133d9f);box-shadow:0 .21em #0a1856}
+#dailyScene .skipGift{position:absolute;right:3vw;bottom:5vh;font-size:.84em;z-index:2}
+#giftViewport{position:absolute;top:14%;left:5%;width:90%;height:72%;pointer-events:none;filter:drop-shadow(0 .7em .4em #110a5438)}
+.giftFloor{position:absolute;top:66%;height:12%;width:min(61vh,70vw);border-radius:50%;background:radial-gradient(ellipse,#0b257ba6,#183c8721 55%,#aefbffca 65%,transparent 69%);animation:giftPulse .86s infinite alternate ease-in-out}
+.giftFallback{position:absolute;animation:floatTreasure .93s infinite alternate}
+.giftFallback .bu{width:min(40vh,53vw)}
+.chestOpening:has(#giftViewport.lit) .giftFallback{display:none}
+.giftFlash{position:absolute;inset:0;background:radial-gradient(ellipse,#fff,#fff5a7bb 36%,transparent 74%);pointer-events:none;animation:giftFlash .85s 1.29s both}
+.giftStars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.giftStars i{position:absolute;top:49%;left:50%;font:900 min(5vh,5vw) system-ui;color:#fffaa8;text-shadow:0 0 14px #ffb620;opacity:0;animation:giftScatter 1.12s calc(1.28s + var(--t)) ease-out both}
+#dailyScene.chestReward{background:radial-gradient(ellipse,#42efc5,#0469be 55%,#101047)}
+#dailyScene.chestReward.skinPrize{background:radial-gradient(ellipse,#ff8aca,#7627d3 48%,#230e63)}
+#dailyScene.chestReward.goldPrize{background:radial-gradient(ellipse,#fffc9d,#ff8b22 42%,#8f1858 78%,#32114f)}
+.chestReward .giftStars i{animation-delay:var(--t)}
+#dailyScene article{position:relative;display:flex;align-items:center;gap:2.2vh;flex-direction:column;animation:rRise .34s both;max-width:93%;text-align:center}
+#dailyScene .giftTag{color:#fff6b5;background:#18134c92;font-size:1.03em;padding:.4em 1em;border-radius:1em}
+.giftPrize{width:min(37vh,55vw);aspect-ratio:1;filter:drop-shadow(0 .5em .7em #18013d82);animation:giftWin .72s cubic-bezier(.2,.8,.38,1.17) both}
+#dailyScene .giftPrize>*{display:block;width:100%;height:100%;object-fit:cover;border-radius:19%}
+#dailyScene article p{font:1.2em Deck,system-ui;margin:0;color:#fff9bc;text-shadow:0 .12em .23em #321450}
+#dailyScene .giftButtons{margin-top:1.3vh;display:flex;gap:.85em;justify-content:center}
+@keyframes giftWin{from{transform:scale(.18) rotate(-30deg);opacity:.2}65%{transform:scale(1.13) rotate(8deg)}to{transform:scale(1);opacity:1}}
+@keyframes giftPulse{to{opacity:.6;transform:scale(.83)}}
+@keyframes giftFlash{0%,100%{opacity:0}18%{opacity:1}}
+@keyframes giftScatter{0%{opacity:0;transform:rotate(var(--a)) translateY(-2vh) scale(.24)}23%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(-1 * var(--r))) scale(.84) rotate(174deg)}}
+@media(max-width:560px){#dailyScene .giftButtons button{padding:.66em .83em}#dailyScene article h1{font-size:clamp(24px,8vw,48px)}}
+@media(prefers-reduced-motion:reduce){
+ #dailyScene *,#tokenChoice,.keepToken{animation:none!important}
+ .keepToken{transform:translateX(-50%) scale(.46)!important}
+}
+#ward.haven .giftOdds{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:.4em;text-align:center}
+#ward.haven .giftOdds span{padding:.54em .29em;font:800 .81em/1.14 system-ui;border-radius:.65em;background:#12094670;color:#fff7d4}
+#ward.haven .giftOdds span:last-child{color:#ffed73}
+@media (max-width:900px) and (orientation:landscape){#ward.haven .giftOdds{grid-template-columns:1fr}}
+

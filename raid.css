@@ -1,0 +1,242 @@
+/* The charts and the shop share the same original, 16:9 illustrated signs. */
+.tile.treasureTile{background-image:url(assets/treasures.png);background-size:400% 400%}
+#ward.haven .goods.palette3,.rStage .goods.palette3{filter:hue-rotate(126deg)}
+.rStage .goods:is(.wake,.victory,.frame,.land).palette1{filter:hue-rotate(165deg)}
+.rStage .goods:is(.wake,.victory,.frame,.land).palette2{filter:hue-rotate(255deg)}
+#face .tile.treasureTile,.mportframe .tile.treasureTile{height:100%;width:100%}
+.result-actions .result-replay[hidden],#raidStage[hidden]{display:none!important}
+#ward.haven.charted{
+ background:radial-gradient(ellipse at 64% 26%,#00bed849,transparent 57%),linear-gradient(185deg,#031947dc,#043885cd 62%,#041448f2),url(assets/lobby-harbor-bg.webp) center/cover
+}
+#ward.haven .rHub{display:grid;min-height:0;gap:var(--gap);grid-template-rows:auto minmax(0,1fr) auto minmax(0,1.08fr);padding:0 .8vw .65em;max-width:240vh;width:100%;justify-self:center}
+#ward.haven .rHub.rAll:not(.rMap){grid-template-rows:auto auto minmax(0,1fr)}
+#ward.haven .rMap{grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(6px,1.25vh,24px)}
+#ward.haven:has(.rMap){background:linear-gradient(165deg,#112749dd,#252266aa 46%,#101246f2),url(assets/bay.webp) center/cover}
+.rWindow{position:absolute;inset:0;overflow:hidden;container-type:size;pointer-events:none}
+.rArt{display:block;position:absolute;width:102%;left:50%;top:50%;translate:-50% -50%;aspect-ratio:16/9;background:url(assets/markets.png) 0 0/300% 400%;transition:transform .52s cubic-bezier(.18,.79,.2,1)}
+@supports (width:1cqw){.rArt{width:max(102cqw,181.4cqh)}}
+.rHeadline,.rBrowse,.rFoot,.rPaging,.rHeadline>div,.rCost,.rCost strong,.rShopName{display:flex;align-items:center;justify-content:space-between;gap:.62em}
+#ward.haven .rHeadline h2,#ward.haven .rBrowse h2{font-size:clamp(22px,min(2.24vw,4.3vh),60px);text-shadow:0 .09em 0 #022050}
+#ward.haven .rHeadline p{margin:.19em 0 0;color:#ffed9a;font-size:1em;font-weight:800}
+#ward.haven .rHeadline button,#ward.haven .rFoot button{padding:.36em .94em;min-height:2.12em}
+.rHeadline .bu,.rHeadline .rToken{display:block;width:1.69em;aspect-ratio:1}
+.rHeadline .rToken{width:3.3em;animation:rFloat 2.1s infinite alternate ease-in-out;filter:drop-shadow(0 .25em .25em #431639)}
+.rPaging{font:1.07em Deck,system-ui}
+#ward.haven .rTurn{width:2.23em;height:1.67em;padding:0 0 .12em;font-size:1.43em;border-radius:.6em}
+#ward.haven .rFoot{font:.92em Deck,system-ui;justify-content:center;color:#d6f8ff}
+#ward.haven .rFoot .rLater{font-size:1.06em}
+.rDeals,.rTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:calc(var(--gap)*1.22);min-height:0}
+.rTiles{touch-action:pan-y}
+.rDeals{grid-template-columns:repeat(var(--deals),minmax(0,1fr))}
+#ward.haven button:is(.rOffer,.rStore){
+ position:relative;display:block;isolation:isolate;overflow:hidden;padding:0;border:.16em solid #a0eaff;
+ box-shadow:0 .29em 0 #001846,0 .63em 1em #020f4266,inset 0 .13em #fff7;
+ border-radius:1.12em;background:#124c99;min-height:0;animation:rCardIn .33s cubic-bezier(.17,.85,.3,1.16) backwards;touch-action:pan-y
+}
+#ward.haven button:is(.rOffer,.rStore):nth-child(3n+2){animation-delay:.055s}
+#ward.haven button:is(.rOffer,.rStore):nth-child(3n){animation-delay:.11s}
+#ward.haven button:is(.rOffer,.rStore):enabled:hover{transform:translateY(-.21em);filter:brightness(1.07);border-color:#ffeb72}
+#ward.haven button.rStore:hover .rArt{transform:scale(1.08)}
+.rStore:before,.rOffer:after{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(107deg,transparent 38%,#fff5 47%,transparent 55%) no-repeat;transform:translateX(-126%)}
+.rStore:hover:before,.rOffer:hover:after{animation:rGlint .78s ease-out}
+.rCount,.rDisc{display:block;position:absolute;z-index:2;right:.6em;top:.55em;background:#061846dd;border-radius:.93em;padding:.34em .69em;color:white;font:.94em Deck,system-ui;border:1.5px solid #fff8;box-shadow:0 .16em .29em #08182755}
+.rMap .rCount{color:#251b38;background:linear-gradient(#fffa98,#ffc531);border-color:#fffcb8}
+.rComplete .rCount,.rMap .rComplete .rCount{background:#076b66;color:#ccffec}
+#ward.haven .rMap button.rComplete:disabled{opacity:.73;filter:saturate(.64)}
+.rShopName{position:absolute;bottom:0;width:100%;padding:1.15em .58em .33em;background:linear-gradient(transparent,#061542d9 52%,#061542fa);font:clamp(19px,min(2vw,3.92vh),52px)/1.04 Deck,system-ui;text-shadow:0 .09em .07em #081432;text-align:left}
+.rShopName b{background:linear-gradient(#ffec7a,#ffbd24);border-radius:50%;display:grid;place-content:center;width:1.34em;height:1.34em;padding-bottom:.11em;color:#161346;box-shadow:inset 0 .06em #ffffbb,0 .1em #d9790c;text-shadow:none;font-weight:inherit}
+.rMap .rComplete .rShopName b{visibility:hidden}
+#ward.haven button.rOffer{--pop:#ffc837;--shade:#af4605;--rim:#ffe37e;border-color:var(--rim);background:radial-gradient(ellipse at 85% 50%,var(--pop),transparent 65%),linear-gradient(132deg,var(--shade),#210e51)}
+#ward.haven button.offer1{--pop:#42edca;--shade:#006476;--rim:#87ffde}
+#ward.haven button.offer2{--pop:#fa71dc;--shade:#6826b1;--rim:#ffaeff}
+#ward.haven .rOffer:before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 5deg at 80% 50%,#fff1 0deg 7deg,transparent 7deg 16deg)}
+#ward.haven .rOffer .rItem{position:absolute;width:58%;right:-3%;top:50%;aspect-ratio:1;translate:0 -50%;rotate:-8deg;transition:transform .4s;overflow:hidden;border-radius:24%;border:.17em solid var(--rim);box-shadow:0 .7em 1.8em #02081f88}
+.rItem>:is(.tile,.axe,.seal,img,svg),.rSquare>:is(.tile,.axe,.seal,img,svg),.rEmblem>:is(.tile,.axe,.seal,img,svg){display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+#ward.haven .rOffer:hover .rItem{transform:rotate(8deg) scale(1.07)}
+#ward.haven .rDisc{background:linear-gradient(#ff4b59,#d90640);top:.38em;right:.4em;font-size:1.18em;font-weight:400;rotate:5deg;padding:.21em .46em}
+.rText{display:flex;flex-direction:column;position:absolute;inset:0 38% 0 0;justify-content:space-evenly;align-items:flex-start;padding:.46em .8em;text-align:left;background:linear-gradient(90deg,#071337af 55%,transparent)}
+.rText em{display:block;font-style:normal;padding:.28em .52em;background:var(--rim);color:#101b3c;border-radius:.55em;font-size:1.03em;box-shadow:0 3px #06215355}
+.rText b{font:clamp(20px,min(2.04vw,4.12vh),61px)/1.06 Deck,system-ui;letter-spacing:-.018em;text-shadow:0 .1em .11em #051239;overflow-wrap:anywhere}
+.rCost{justify-content:start;text-shadow:none;gap:.55em}
+.rCost s{font:800 1em system-ui;color:#ffdeeb;text-decoration-thickness:.13em}
+.rCost strong{gap:.27em;justify-content:center;padding:.22em .53em;background:#02123cee;box-shadow:0 .11em #010926;border:1px solid #fff6;border-radius:.88em;color:#ffeb7d;font:1.3em Deck}
+#ward.haven .rCost .bu{display:block;width:1.33em;height:1.33em}
+#ward.haven .branchTools strong{font-size:1.27em;line-height:1}
+#ward.haven .branchTools .find .bu{display:none}
+#ward.haven .choose button{font-size:.99em;line-height:1.08;padding:.4em}
+#ward.haven .choose button.main{font-size:1.09em}
+#ward.haven .choose button.secondary{max-width:46%}
+@keyframes rCardIn{from{transform:translateY(.86em) scale(.97);opacity:0}}
+@keyframes rGlint{to{transform:translateX(127%)}}
+@keyframes rFloat{from{transform:translateY(4%) rotate(-7deg)}to{transform:translateY(-4%) rotate(4deg)}}
+
+/* The overlay stays above the port wipe and reuses the wardrobe's 3D canvas. */
+#raidStage{position:fixed;inset:0;z-index:2001;isolation:isolate;overflow:hidden;display:grid;place-items:center;color:white;font:clamp(16px,min(1.54vw,2.7vh),42px)/1.1 Deck,system-ui;background:radial-gradient(ellipse at 50% 30%,#155d9f,#020e36 84%);touch-action:manipulation}
+#raidStage *{box-sizing:border-box;min-width:0}
+#raidStage button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(#236dc4,#113378);padding:.6em 1em;color:#fff;border:2px solid #8edaff;border-radius:.84em;font:inherit;min-height:2.65em;box-shadow:inset 0 .14em #fff2,0 .21em #04183d;transition:filter .18s,transform .18s;touch-action:pan-y;white-space:normal}
+#raidStage button:hover,#raidStage button:focus-visible{transform:translateY(-.12em);filter:brightness(1.15);outline:3px solid #fff}
+#raidStage button:active{transform:scale(.97)}
+#raidStage button.rGold{background:linear-gradient(#fffaa2,#ffd63b 54%,#ffad1b);font-size:1.27em;border-color:#fff6a7;box-shadow:0 .2em #b45a0c,0 .45em .86em #02143455,inset 0 .12em #fffa;color:#442104}
+#raidStage h1{font:clamp(30px,min(4.1vw,7vh),114px)/1.04 Deck,system-ui;margin:0;color:white;text-shadow:0 .08em #051741,0 .11em .16em #11102c59}
+#raidStage .rSheet{display:grid;grid-template-rows:minmax(96px,24vh) auto minmax(0,1fr) auto;height:91%;width:min(91vw,144vh);background:linear-gradient(128deg,#0c407e,#091746);border:.17em solid var(--accent);border-radius:1.52em;overflow:hidden;isolation:isolate;box-shadow:0 .6em 1.8em #00143bb5;animation:rRise .38s cubic-bezier(.23,.87,.23,1.17) both}
+.rSheet header,.rSheet footer,.rSummary{display:flex;align-items:center;justify-content:space-between;gap:.68em;padding:.77em 1.3em}
+.rSheet header{position:relative;isolation:isolate;background:#07415d}
+.rSheet header .rWindow{inset:0 0 0 24%;z-index:-2}
+.rSheet header:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#081837 24%,#081837be 40%,transparent 74%)}
+.rSheet header small,.rShowTitle small{display:block;font:1.25em Deck,system-ui;color:#ffea87;text-shadow:0 .12em .21em #070e2b;margin-bottom:.24em}
+#raidStage .rSheet header button{align-self:start;flex-shrink:0}
+#raidStage .rSheet header h1{font-size:clamp(27px,min(3.4vw,6.2vh),95px)}
+.rSummary span{font:.9em system-ui;font-weight:700;color:#beecff}
+.rSummary b{font:1.18em Deck,system-ui}
+.rShelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-content:start;align-items:stretch;overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--accent) #091d52;padding:.3em 1.1em .96em;gap:.92em;touch-action:pan-y;min-height:0}
+#raidStage .rGood{display:flex;flex-direction:column;gap:.32em;position:relative;padding:.36em .36em .6em;overflow:hidden;color:white;border-radius:.94em;border:2px solid #76cbff7d;box-shadow:0 .22em #020e34;background:linear-gradient(#107ab4,#0a235a);text-align:center;animation:rCardIn .28s .1s backwards}
+#raidStage .rGood:nth-child(5n+2){animation-delay:.15s}
+#raidStage .rGood:nth-child(5n+3){animation-delay:.2s}
+#raidStage .rGood:nth-child(5n+4){animation-delay:.25s}
+#raidStage .rGood:nth-child(5n){animation-delay:.3s}
+.rSquare{display:block;position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:.62em;flex:none}
+.rSquare>*{position:absolute;inset:0}
+.rGood b{font:1em/1.05 Deck,system-ui;overflow-wrap:anywhere}
+.rGood small{display:block;align-self:stretch;font-size:.9em;background:#95fff0;color:#01314c;border-radius:.6em;margin-top:auto;padding:.32em}
+.rGood em{background:#ffd34b;color:#482108;padding:.24em .53em;border-radius:.55em;font-style:normal;font-size:.88em;position:absolute;left:.51em;top:.51em}
+.rSheet footer{background:#051534;justify-content:center;padding-bottom:1em}
+.rSheet footer>div{display:flex;gap:.45em;align-items:center;color:#ffea94;font-size:1.11em}
+.rSheet .rToken{width:2em}
+#raidStage.rResult{background:radial-gradient(ellipse at 50% 43%,#26dfcc,#086ab0 60%,#071545)}
+#raidStage.rIntro{background:radial-gradient(ellipse,#1683cb,#082052 74%);grid-template-rows:1fr auto;gap:3vh;padding:7vh 4vw}
+.rSun{position:absolute;pointer-events:none;left:50%;top:50%;width:210vmax;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(#fff2 0deg 5deg,transparent 5deg 15deg);animation:rSun 37s linear infinite;mask-image:radial-gradient(black,transparent 57%)}
+.rParchment{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;flex-direction:column;width:min(86vw,122vh);height:min(94%,56vh);border-radius:6% / 14%;color:#642a12;background:radial-gradient(ellipse,#fffcd6,#ffdd85 63%,#cb771f);border:.29em solid #fff399;box-shadow:0 .8em 2.15em #091a45bb,inset 0 0 0 .38em #b871315e,inset 0 0 2.5em #813f0e;animation:rUnroll .8s cubic-bezier(.12,.82,.14,1.13) both}
+.rParchment:before,.rParchment:after{content:'';position:absolute;inset:-5% auto -5% -2%;width:6%;border-radius:42%;border:.13em solid #ffce74;background:linear-gradient(90deg,#a8551a,#ffe088 43%,#ffdf8e 53%,#b06217);box-shadow:0 .27em .42em #1a0d325e}
+.rParchment:after{left:auto;right:-2%}
+.rRoute{position:absolute;width:99%;z-index:-1;opacity:.64;max-height:100%}
+.rParchment .rToken{width:min(37vw,32vh);filter:drop-shadow(0 .6em .65em #b6601b) drop-shadow(0 0 1.23em #fff);animation:rStamp .81s .35s backwards}
+#raidStage .rParchment h1{text-align:center;font-size:min(7vw,7.6vh);color:#64240e;text-shadow:0 .063em #fff7b9}
+.rParchment p{background:#8e400d;color:#fff4c0;margin:.42em 0 0;font:1.09em Deck,system-ui;border-radius:.66em;padding:.3em .78em;text-align:center}
+.rIntro .rGold{position:relative}
+#raidStage.rShow>.rWindow{filter:blur(7px) saturate(1.24);inset:-5%}
+.rAura{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,#fffec7bb,var(--accent) 16%,#080c4680 60%,#040929e6 100%);opacity:.89}
+.rShowTitle{position:absolute;top:4.4%;width:98%;text-align:center;animation:rRise .5s 1.15s backwards}
+.rShowTitle small{filter:drop-shadow(0 .11em .12em #092052)}
+.rDoor{position:absolute;inset:0 50% 0 0;
+ background:repeating-linear-gradient(0deg,#070e2b 0 .43%,transparent .5% 11%,#ffdc8c52 11.3% 11.7%),linear-gradient(65deg,#160a26,#72361b 43%,#38142d);
+ box-shadow:inset 0 0 7em #0d0520;border-inline:1.3vw ridge #f8a42f;animation:rSlide .64s .89s cubic-bezier(.72,0,.31,1) both}
+.rDoor:after{content:'';position:absolute;inset:8% 7%;border:.8vw ridge #edab35;box-shadow:0 0 0 .25em #4d1c0c,inset 0 0 0 .25em #4d1c0c;border-radius:2em;background:repeating-linear-gradient(90deg,#ffb43d22 0 3%,#05113222 3% 6%)}
+.rRight{inset:0 0 0 50%;--shift:102%}
+.rKey{position:relative;width:min(48vw,44vh);padding:1.1em;border-radius:50%;background:radial-gradient(#240e31,#49142e);border:1.2vw ridge #e29919;box-shadow:0 0 0 .5em #48214b,0 0 3em #ffb700;animation:rLock .5s .87s forwards}
+.rKey img{width:100%;display:block;animation:rStamp .76s both}
+.rFlash{position:absolute;inset:0;background:radial-gradient(#fff,#fff39499);animation:rFlare .66s .93s both;opacity:0}
+#raidTheatre{position:absolute;inset:17% 5% 14%;pointer-events:none;filter:drop-shadow(0 1.3em 1em #0514337a)}
+.rTake{position:absolute;inset:0;display:grid;place-items:center;animation:rTake 1.4s both}
+.rTake canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.rEmblem{height:min(51vh,73vw);aspect-ratio:1;border-radius:1.6em;overflow:hidden;border:.26em solid #ffdd77;box-shadow:0 0 3em var(--accent)}
+.take1{animation-name:rFly}.take2{animation-name:rJump}.take6{animation-name:rDrive}
+#rLabel{position:absolute;bottom:5%;font:clamp(21px,min(2.62vw,4.1vh),64px) Deck,system-ui;padding:.38em 1em;background:#06153fdd;border-radius:.69em;border:2px solid var(--accent);box-shadow:0 .16em #011238}
+#rLabel:empty{display:none}
+#raidStage button.rSkip{position:absolute;right:2%;bottom:3%;font-size:.91em}
+.rSparks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rSparks i{position:absolute;top:-8%;width:var(--w);height:calc(1.7 * var(--w));background:var(--c);border-radius:20%;left:var(--x);animation:rFall 2.75s var(--t) linear 2}
+.rShow .rSparks i{animation-delay:calc(1s + var(--t))}
+@keyframes rFall{to{transform:translate(5vw,123vh) rotate(628deg) rotateX(950deg)}}
+@keyframes rSun{to{transform:rotate(360deg)}}
+@keyframes rRise{from{transform:translateY(12%) scale(.9);opacity:0}}
+@keyframes rUnroll{from{transform:rotate(-9deg) scale(.23,.72);clip-path:inset(0 40%)}to{transform:rotate(-2deg);clip-path:inset(-28%)}}
+@keyframes rStamp{0%{transform:rotateY(630deg) scale(3.6);opacity:0}73%{transform:rotateY(0) scale(.91)}85%{filter:brightness(2);transform:scale(1.11)}}
+@keyframes rSlide{to{transform:translateX(var(--shift,-102%))}}
+@keyframes rLock{to{transform:scale(1.8) rotate(24deg);opacity:0}}
+@keyframes rFlare{26%{opacity:1}}
+@keyframes rTake{0%{transform:scale(.28) rotate(-9deg);opacity:0}30%{opacity:1;transform:scale(1.07)}88%{opacity:1;transform:scale(1)}100%{transform:scale(1.35);opacity:0}}
+@keyframes rFly{0%{transform:translate(-45%,35%) scale(.26);opacity:0}30%{opacity:1;transform:translate(0) scale(1.2)}80%{opacity:1;transform:scale(1.14)}100%{transform:translate(42%,-47%) scale(.45);opacity:0}}
+@keyframes rJump{0%,100%{transform:translateY(72%) scale(.44);opacity:0}22%{opacity:1;transform:translateY(-9%)}45%,85%{opacity:1;transform:translateY(0)}}
+@keyframes rDrive{0%{transform:translateX(-68%) scale(.49);opacity:0}34%{opacity:1;transform:translateX(4%)}78%{opacity:1;transform:translateX(0)}100%{transform:translateX(70%) scale(1.21);opacity:0}}
+
+/* Short and portrait displays have fewer cards per page and independent scrolling. */
+#ward.haven.narrow .rHub{gap:10px;padding:0 1vw 6px;overflow-y:auto;touch-action:pan-y;grid-template-rows:auto minmax(151px,30%) auto minmax(147px,1fr)}
+#ward.haven.narrow .rHub.rMap{grid-template-rows:auto auto minmax(238px,1fr) auto}
+#ward.haven.narrow .rHub.rAll:not(.rMap){grid-template-rows:auto auto minmax(162px,1fr)}
+#ward.haven.narrow .rHeadline h2,#ward.haven.narrow .rBrowse h2{font-size:clamp(17px,5vw,30px);line-height:1.04}
+#ward.haven.narrow .rHeadline p{font-size:clamp(12px,3.6vw,19px)}
+#ward.haven.narrow .rHeadline .rToken,#ward.haven.narrow .rHeadline .bu{display:none}
+#ward.haven.narrow .rHeadline button{flex:none;font-size:clamp(12px,3.5vw,19px);padding:.63em}
+#ward.haven.narrow .rPaging{gap:.42em;font-size:clamp(13px,3.65vw,21px)}
+#ward.haven.narrow .rPaging .rTurn{height:2em;width:2em}
+#ward.haven.narrow .rTiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#ward.haven.narrow .rHub:not(.rMap) .rTiles{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr))}
+#ward.haven.narrow .rDeals{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scroll-snap-type:x mandatory;padding:3px 0 8px}
+#ward.haven.narrow button.rOffer{flex:0 0 87%;font-size:clamp(13px,3.8vw,22px);scroll-snap-align:start;touch-action:pan-x}
+#ward.haven.narrow button.rOffer .rText b{font-size:clamp(18px,5.6vw,36px)}
+#ward.haven.narrow .rStore{font-size:clamp(12px,3.6vw,20px)}
+#ward.haven.narrow .rShopName{font-size:clamp(15px,4.2vw,27px)}
+#ward.haven.narrow .rMap .rShopName b{display:none}
+#ward.haven.narrow .rFoot{font-size:clamp(12px,3.3vw,19px);justify-content:space-between}
+#ward.haven.narrow .rFoot button{flex:none}
+#ward.haven.narrow .branchTools strong{font-size:clamp(13px,3.9vw,24px)}
+#ward.haven.narrow .branchTools button{flex:none}
+#ward.haven.narrow .branchTools button .bu{display:none}
+#ward.haven.narrow .choose button{font-size:clamp(14px,4.4vw,26px)}
+@media(max-width:930px){
+ #ward.haven:not(.narrow) .rOffer{font-size:1.64vw}
+ #ward.haven:not(.narrow) .rOffer .rText b{font-size:2.12vw}
+ #ward.haven:not(.narrow) .branchTools :is(strong,button){font-size:1.66vw}
+ #ward.haven:not(.narrow) .destinations .bu{display:none}
+ #ward.haven:not(.narrow) :is(.balances,.choose,.deckPages){font-size:1.64vw}
+ #ward.haven:not(.narrow) .tools .find .bu{display:none}
+}
+@media (max-height:525px) and (orientation:landscape){
+ #ward.haven.short .rHub{font-size:clamp(11px,3.2vh,16px);gap:6px;padding-bottom:4px}
+ #ward.haven.short .rHeadline h2,#ward.haven.short .rBrowse h2{font-size:4.6vh}
+ #ward.haven.short .rText{padding:.1em .5em}
+ #ward.haven.short button.rOffer{font-size:min(3.2vh,1.66vw)}
+ #ward.haven.short .rText b{font-size:min(4.3vh,2.14vw)}
+ #ward.haven.short .rHeadline .rToken{width:2.3em}
+ #ward.haven.short .rHeadline p{font-size:3.1vh}
+ #ward.haven.short .rShopName{font-size:4.3vh}
+ #ward.haven.short .caption p{display:none}
+ #ward.haven.short .caption h2{font-size:4.6vh}
+ #ward.haven.short .choose{margin-top:.25em}
+ #ward.haven.short .choose button{min-height:36px}
+ #ward.haven.short .rCost strong{font-size:1.05em}
+ #ward.haven.short .rText em{font-size:.96em}
+}
+@media(max-width:720px),(orientation:portrait){
+ #raidStage{font-size:clamp(13px,3.54vw,22px)}
+ #raidStage .rSheet{width:95vw;height:94%;grid-template-rows:minmax(73px,18vh) auto minmax(0,1fr) auto}
+ #raidStage .rSheet header h1{font-size:clamp(21px,6vw,43px)}
+ .rSheet header,.rSheet footer,.rSummary{padding:.74em;gap:.56em}
+ .rSheet header small,.rShowTitle small{font-size:1.02em}
+ .rSheet header .rWindow{inset:0}
+ .rSheet header:after{background:linear-gradient(90deg,#031631ef,#03163140)}
+ .rShelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:.72em;padding:.34em .78em .9em}
+ #raidStage .rSheet footer{padding-bottom:1.17em}
+ #raidStage .rSheet footer .rGold{font-size:1.05em;padding:.36em .67em}
+ #raidStage .rSheet footer>div{font-size:.94em}
+ .rSheet footer .rToken{width:1.67em}
+ .rSummary b{font-size:1em}
+ .rSummary span{font-size:.86em}
+ #raidStage .rSheet header button{font-size:.93em;padding:.52em .66em}
+ #raidStage .rParchment{height:min(48vh,77vw)}
+ #raidStage .rParchment h1{font-size:7vw}
+ #rLabel{bottom:15%;max-width:90%;text-align:center}
+ #raidStage button.rSkip{right:50%;translate:50% 0;font-size:1.03em}
+}
+@media (min-width:560px) and (max-width:960px){.rShelf{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-height:520px) and (orientation:landscape){
+ #raidStage{font-size:clamp(12px,3.2vh,18px)}
+ #raidStage .rSheet{width:93%;height:95%;grid-template-rows:18vh auto minmax(0,1fr) auto}
+ #raidStage .rSheet header h1{font-size:5.3vh}
+ #raidStage h1{font-size:6vh}
+ .rShelf{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #raidStage button.rSkip{right:1%;translate:none}
+ #rLabel{font-size:4vh;bottom:4%}
+}
+@media(prefers-reduced-motion:reduce){#raidStage *,#ward.haven *{animation:none!important;transition:none!important}}
+
+#start #port #rail #lobbyShop small{display:block;font:800 .63em system-ui;margin-top:.25em;color:#fff0a6}
+#laurels[data-ceremony="3"]{filter:drop-shadow(0 0 22px #0bd599)}
+.rMotif,.rWind{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rMotif span{position:absolute;left:50%;top:50%;font:900 4vmin system-ui;color:#fff7a8;text-shadow:0 0 .34em var(--accent);opacity:0;animation:rSpiral 1.52s var(--delay) ease-out 3}
+.rWind b{position:absolute;right:0;display:block;height:.39vh;width:33vw;opacity:0;background:linear-gradient(90deg,transparent,white,transparent);animation:rWind 1.03s calc(1s + var(--lag)) linear 4}
+@keyframes rSpiral{0%{transform:rotate(var(--a)) translateY(-7vh) scale(.2)}40%{opacity:1}100%{transform:rotate(calc(var(--a) + 27deg)) translateY(-54vh) rotate(125deg) scale(1.5)}}
+@keyframes rWind{from{transform:translate(34vw,2vh) rotate(-11deg)}50%{opacity:.82}to{transform:translate(-113vw,25vh) rotate(-11deg)}}
+@media(max-aspect-ratio:4/5){#start #port #rail #lobbyShop small{display:none}}
+@media(min-width:940px){#ward.haven .rDeals:has(.rOffer:only-child){grid-template-columns:minmax(0,1fr);width:55%;justify-self:center}}
+
