@@ -1,0 +1,42 @@
+#equipmentDock{
+ --gap:clamp(3px,.5vw,8px);--cell:min(78px,11vh,calc((100vw - 48px)/6));
+ position:fixed;right:calc(env(safe-area-inset-right,0px) + 12px);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);
+ z-index:16;display:flex;flex-direction:column;align-items:flex-end;gap:var(--gap);pointer-events:none;
+ max-width:calc(100vw - 24px)
+}
+#equipmentDock :is(#inv,#bpc,#mats){
+ position:relative!important;inset:auto!important;transform:none!important;display:flex!important;align-items:stretch;
+ gap:var(--gap)!important;margin:0!important;padding:0!important;pointer-events:auto
+}
+#equipmentDock :is(#inv .sl,#bpc div){
+ box-sizing:border-box;width:var(--cell)!important;height:var(--cell)!important;transform:none!important;flex:none;border-width:2px!important
+}
+#equipmentDock #bpc div{font-size:clamp(17px,3.7vh,32px)!important}
+#equipmentDock #bpc em{bottom:2px;font:600 clamp(7px,calc(var(--cell)*.145),12px) system-ui;white-space:nowrap}
+#equipmentDock #bpc small,#equipmentDock .sl small{font-size:clamp(9px,1.7vh,14px)}
+#equipmentDock #inv .sl{overflow:hidden;font-size:clamp(15px,calc(var(--cell)*.48),30px)}
+#equipmentDock #inv .sl img{width:min(44px,78%)!important;height:min(44px,78%)!important;object-fit:contain}
+#equipmentDock .sl.on{box-shadow:0 0 0 2px #fff}
+#equipmentDock .sl.on::after{display:none!important}
+#equipmentDock #mats{justify-content:flex-end;flex-wrap:nowrap;max-width:100%}
+#equipmentDock #mats .materialChoice{min-width:0;padding:3px clamp(4px,.7vw,9px);gap:1px 4px;box-sizing:border-box}
+#equipmentDock #mats .materialChoice small{font-size:clamp(8px,1.9vh,11px)}
+#equipmentDock #mats .materialCount{font-size:clamp(11px,2.3vh,16px)}
+#equipmentName{
+ color:#fff;background:#162b40e8;border:1px solid #8ac1e3;border-radius:5px;font:700 clamp(10px,2vh,14px) system-ui;
+ padding:2px 8px;max-width:100%;text-align:right;pointer-events:none;text-shadow:0 1px 2px #102034
+}
+#equipmentName[hidden],body.build-mode #equipmentName{display:none!important}
+body:has(#start:not(.hide)) #equipmentDock,.observing #equipmentDock,
+body:has(#matchResult:not(.hide)) #equipmentDock,body.elimination-active #equipmentDock{display:none!important}
+#xh{--g:5px!important}
+#xh::after{content:"";position:absolute;left:-1.5px;top:-1.5px;width:3px;height:3px;background:white;border-radius:50%;box-shadow:0 0 2px #000}
+#equipmentDock #ammo{position:relative!important;inset:auto!important;transform:none!important;font-size:clamp(16px,3vh,28px);pointer-events:auto}
+#equipmentDock #lootFeed{position:absolute;top:auto;right:0;bottom:calc(100% + 8px);max-height:40vh;overflow:hidden;pointer-events:none}
+@media(pointer:coarse){
+ #equipmentDock{--cell:min(48px,calc((100vw - 48px)/6),9vh);top:calc(env(safe-area-inset-top,0px) + 132px);bottom:auto}
+ #equipmentDock #lootFeed{top:calc(100% + 8px);bottom:auto;left:0;right:auto;max-width:min(56vw,240px);max-height:28vh}
+}
+@media(pointer:coarse) and (max-height:420px) and (min-width:550px){
+ #equipmentDock #lootFeed{top:0;left:auto;right:calc(100% + 8px);max-width:min(26vw,180px);max-height:100%}
+}

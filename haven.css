@@ -1,0 +1,264 @@
+/* Treasure Cove. The lobby has one play button. */
+.seal{display:block;background:url(assets/goods.png) 0 0/400% 400%;aspect-ratio:1;flex:none}
+#start #port{--book:clamp(15px,min(1.68vw,3.2vh),42px);--g:clamp(10px,2.35vmin,40px)}
+#start #port #hero{inset:7% 21% 1%;z-index:0}
+#start #port #bar{font-size:clamp(13px,2.38vmin,32px);z-index:3}
+#start #port #openBook{display:none}
+#start #port #rail{display:grid;position:absolute;top:20%;left:var(--g);height:55%;width:clamp(218px,24vw,620px);grid-template-rows:repeat(3,minmax(0,1fr));gap:2.1vh;transform:none;z-index:3}
+#start #port #rail button{position:relative;inset:auto;translate:none;display:flex;flex-direction:row;justify-content:start;gap:.5em;align-items:center;width:100%;height:100%;border-radius:.82em;margin:0;padding:.17em .48em;overflow:visible;border:3px solid #b7f5ff;box-shadow:0 5px #063462,0 9px 18px #122d5259,inset 0 3px #fff4;background:radial-gradient(circle at 15% 15%,#72f7ff,transparent 41%),linear-gradient(160deg,#02bbef,#076ecf 66%,#164195);font:var(--book)/1.07 Deck;color:white;text-shadow:0 .087em .04em #08224c99;white-space:normal}
+#start #port #rail #lobbyShop{background:radial-gradient(circle at 15% 15%,#ff94ec,transparent 44%),linear-gradient(160deg,#c164ff,#7e37ce 70%,#502495);border-color:#f6d4ff}
+#start #port #rail #legend{background:radial-gradient(circle at 15% 15%,#ffb548,transparent 47%),linear-gradient(150deg,#f78020,#d23a18 76%,#aa2826);border-color:#fff397}
+#start #port #legend small{display:block;font:800 .63em system-ui;color:#fff9b1;margin-top:.25em}
+#start #port #rail button:is(:hover,:focus-visible){transform:translateX(.2em);border-color:white}
+#start #port #rail :is(.bu,.seal){width:min(7.4vw,13.3vh);height:min(7.4vw,13.3vh);filter:drop-shadow(0 5px 2px #18224460);border-radius:26%;clip-path:inset(0 4% round 12%)}
+#start #port #rail .seal{border:3px solid #ffcf58;clip-path:none;transform:rotate(-6deg)}
+#start #port :is(#lobbyDaily,#lobbyQuests){position:absolute;top:21%;right:var(--g);width:min(12vw,19vh);height:16.6vh;display:flex;flex-direction:column;gap:0;padding:.3em;font:clamp(13px,2.18vmin,28px) Deck;border-radius:.94em;box-shadow:0 5px #0e4372,0 10px 14px #0625494f;background:linear-gradient(#116cabef,#0b3460f7);border:2px solid #acfcff;opacity:1}
+#start #port #lobbyDaily{top:40.5%;background:linear-gradient(#b553ed,#542299);border-color:#f5daff;box-shadow:0 5px #421d71}
+#start #port :is(#lobbyDaily,#lobbyQuests) .bu{width:min(7.6vw,10.5vh);margin-bottom:-.12em}
+#start #port #launch{width:clamp(245px,28vw,600px);gap:1.8vh;z-index:2}
+#start #port #launch #lobbyPlay{font-size:clamp(28px,min(4.6vw,6.65vh),88px);padding:.31em .18em;border-radius:.5em;box-shadow:0 6px #be5f0a,0 10px 25px #05365388,inset 0 4px #fff8}
+#start #port #launch #mode{font-size:clamp(14px,min(1.5vw,2.5vh),30px)}
+#start #port #lobbyPassTeaser{font-size:clamp(13px,min(1.41vw,2.6vh),32px);max-width:32%;min-height:0}
+#start #port #face{border-radius:50%}
+#laurels[data-ceremony="0"]{filter:drop-shadow(0 0 22px #ff5e20)}
+#laurels[data-ceremony="1"]{filter:drop-shadow(0 0 22px #00bdff)}
+#laurels[data-ceremony="2"]{filter:drop-shadow(0 0 22px #c844ff)}
+@media(max-height:540px) and (orientation:landscape){
+ #start #port #rail{width:26%;top:19%;height:54%}
+ #start #port #bar{font-size:11px}
+ #start #port #rail button{font-size:clamp(12px,1.95vw,19px);border-width:2px}
+ #start #port #lobbyPassTeaser{font-size:11px;max-height:19vh;max-width:34%;padding:.35em}
+ #start #port #launch{width:32%}
+ #start #port #launch #mode{font-size:12px;min-height:32px;padding:.33em}
+ #start #port #launch #lobbyPlay{font-size:7vh}
+ #start #port :is(#lobbyDaily,#lobbyQuests){width:13vw;font-size:11px}
+}
+@media(max-aspect-ratio: 4/5){
+ #start #port #hero{inset:10% 0 34%}
+ #start #port #bar{font-size:clamp(10px,2.85vw,17px);gap:.3em}
+ #start #port #bar button{padding:.34em .47em;gap:.34em}
+ #start #port #rail{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr;top:66%;width:auto;right:var(--g);gap:2vw;height:13.5%}
+ #start #port #rail button{flex-direction:column;justify-content:center;font-size:clamp(12px,3.6vw,24px);gap:.3em;padding:0;border-width:2px;text-align:center}
+ #start #port #rail :is(.bu,.seal){width:min(14vw,7.8vh);height:min(14vw,7.8vh)}
+ #start #port #legend small{display:none}
+ #start #port :is(#lobbyDaily,#lobbyQuests){width:19vw;height:10vh;font-size:2.9vw;padding:0;top:16%}
+ #start #port #lobbyDaily{top:28%}
+ #start #port :is(#lobbyDaily,#lobbyQuests) .bu{width:min(12vw,6.4vh)}
+ #start #port #lobbyPassTeaser{width:39%;max-width:39%;height:15vh;font-size:2.6vw;text-align:center;gap:.18em}
+ #start #port #launch{width:51%;gap:1.2vh}
+ #start #port #launch #lobbyPlay{font-size:min(7.7vw,4vh);height:8.5vh}
+ #start #port #launch #mode{font-size:2.85vw;min-height:0;height:5.3vh;padding:0}
+}
+/* All library pages occupy a fixed two-row frame, independent of item count. */
+#ward.haven{display:grid;position:fixed;inset:0;z-index:580;box-sizing:border-box;grid-template-rows:var(--header) var(--body);grid-template-columns:minmax(0,1fr);gap:var(--gap);padding:var(--pad);overflow:hidden;color:#fff;font:clamp(15px,min(1.43vw,2.65vh),32px)/1.1 Deck,system-ui;text-align:left;background:radial-gradient(ellipse at 83% 40%,#079cdf 0%,#064ea7 40%,transparent 67%),linear-gradient(125deg,#062459,#071638);isolation:isolate;touch-action:manipulation}
+#ward.haven[hidden]{display:none!important}
+#ward.haven *{box-sizing:border-box;min-width:0;scrollbar-width:thin;scrollbar-color:#8ecef9 #04225c}
+#ward.haven button{display:inline-flex;align-items:center;justify-content:center;gap:.44em;border:2px solid #7ccaff77;box-shadow:inset 0 2px #ffffff20,0 3px #011b53ab;cursor:pointer;color:#fff;border-radius:.8em;padding:.65em .92em;font:inherit;line-height:1.1;white-space:normal;text-align:center;background:linear-gradient(155deg,#1756a1,#092966);transition:transform .15s,filter .15s,border-color .15s;touch-action:manipulation}
+#ward.haven button:hover:enabled{filter:brightness(1.15);border-color:white;transform:translateY(-2px)}
+#ward.haven button:active:enabled{transform:scale(.97)}
+#ward.haven button:focus-visible{outline:4px solid white;outline-offset:-4px}
+#ward.haven button:disabled{opacity:.59;cursor:default;filter:saturate(.55)}
+#ward.haven button.main,#ward.haven button.on{background:linear-gradient(#fff994,#ffce32 76%,#ffb722);color:#17224d;border-color:#fff19a;box-shadow:inset 0 3px #fff9,0 4px #b9650b,0 8px 18px #02134355}
+#ward.haven button.bright,#ward.haven button.active{background:linear-gradient(#45edff,#12bfe9);color:#072455;border-color:#a2faff;box-shadow:0 4px #076dba}
+#ward.haven h2{font:1.57em/1.09 Deck,system-ui;letter-spacing:-.017em;color:white;margin:0;text-transform:none}
+#ward.haven p{font:650 .9em/1.32 system-ui;color:#d8f4ff;margin:.47em 0}
+.topdeck,.destinations,.balances,.tools,.deckPages,.deckPages>div,.meta,.choose,.responses,.sectionTitle{display:flex;align-items:center;gap:var(--gap);min-height:0}
+.topdeck{display:grid;grid-template-columns:14fr 57fr 26fr;border-radius:1.14em;background:#041949c9;padding:.37em;box-shadow:0 3px 0 #5acdff44;gap:.5em}
+.destinations,.balances{height:100%;gap:.32em}
+#ward.haven .topdeck button{height:100%;padding:.22em .36em;white-space:nowrap}
+#ward.haven .destinations button{flex:auto;font-size:clamp(14px,min(1.65vw,3.08vh),38px)}
+#ward.haven .destinations button:not(.on){background:transparent;box-shadow:none;border-color:transparent}
+#ward.haven .destinations button:hover{background-color:#2270b0}
+#ward.haven .topdeck .bu{width:min(3.4vw,6.2vh);border-radius:28%}
+#ward.haven .balances{justify-content:flex-end}
+#ward.haven .balance{flex:auto;font-size:.98em;background:#07183f}
+#ward.haven .balance.gold{color:#ffde57}
+#ward.haven .balance .bu{width:min(2.6vw,5vh)}
+.shelf{display:grid;grid-template-columns:var(--main) minmax(0,1fr);gap:var(--gap);min-height:0}
+.library{display:grid;grid-template-rows:var(--tools) minmax(0,1fr) var(--foot);gap:var(--gap);min-height:0}
+.tools{gap:calc(var(--gap)*.72)}
+#ward.haven .tools button{height:100%;flex:auto;padding:.25em .52em;font-size:clamp(13px,min(1.4vw,2.6vh),32px)}
+#ward.haven .tools :is(.tile,.axe,img,.bu,svg,.seal){flex:none;display:block;width:calc(var(--tools)*.74);height:calc(var(--tools)*.74);object-fit:cover;border-radius:.56em}
+.tools strong{font:1.46em Deck;flex:1;text-align:center}
+#ward.haven #mGrid{display:grid;grid-template-columns:repeat(var(--columns),var(--cardWidth));grid-template-rows:repeat(var(--rows),var(--cardHeight));gap:var(--gap);min-height:0;align-content:start;overflow:visible}
+#ward.haven button.itemcard{position:relative;display:block;width:var(--cardWidth);height:var(--cardHeight);min-height:var(--cardHeight);padding:0;border:3px solid var(--tone);background:#082766;overflow:hidden;font-size:var(--font);box-shadow:0 4px #021743,0 7px 13px #02174260;border-radius:1.02em}
+#ward.haven .artbox{position:absolute;display:block;inset:0 0 1.97em;background:radial-gradient(ellipse,var(--shade),#0c376f 92%);overflow:hidden}
+#ward.haven .artbox :is(.tile,.axe,.seal,img,svg){position:absolute;display:block;left:50%;top:50%;translate:-50% -50%;border-radius:0;width:min(var(--cardWidth),calc(var(--cardHeight) - 1.9em));height:min(var(--cardWidth),calc(var(--cardHeight) - 1.9em));object-fit:contain;max-width:none}
+#ward.haven .artbox img{width:100%;height:100%;object-fit:cover;object-position:50% 31%}
+#ward.haven .artbox .seal{border-radius:13%}
+#ward.haven .itemName{position:absolute;inset:auto 0 0;height:2.42em;display:grid;place-items:center;padding:.06em .32em;background:linear-gradient(170deg,#15397a,#081943);font:inherit;line-height:1.07;overflow-wrap:anywhere}
+#ward.haven .thingStatus,.love{display:block;position:absolute;right:.34em;top:.36em;background:#051439dc;color:#ffe482;border-radius:.64em;border:1px solid #fff5;padding:.36em .54em;font:800 .76em/1.12 system-ui;box-shadow:0 2px 4px #03133433}
+#ward.haven .have{color:#8bffda}
+#ward.haven .love{left:.38em;right:auto;color:#ff7da5}
+#ward.haven button.chosenCard{border-color:#ffe954;box-shadow:0 0 0 2px #ffbd12,0 5px #bd6806,0 6px 14px #04193450}
+#ward.haven .chosenCard .itemName{background:linear-gradient(#ffed78,#ffc230);color:#142553}
+.deckPages{justify-content:space-between;gap:.4em;font-size:.91em;color:#cce9ff}
+.deckPages .rate{color:#ffef96}
+#ward.haven .deckPages button{padding:.28em .71em;height:calc(var(--foot) - 3px);white-space:nowrap}
+#ward.haven .deckPages .round{font-size:1.7em;padding:0;width:var(--foot);border-radius:40%}
+.deckPages>div{gap:.55em}
+.deckPages>div:empty{display:none}
+.blank{grid-column:1/-1;grid-row:1/-1;display:grid;align-content:center;justify-items:center;gap:1em}
+.blank .bu{width:5em}
+
+/* Studio, collection and journal */
+#mDetail{min-height:0}
+.inspector{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.32em;padding:.82em;overflow:hidden;background:linear-gradient(180deg,#051e49a1,transparent 36%,transparent 54%,#03173ad6),radial-gradient(ellipse at 50% 44%,color-mix(in srgb,var(--tone) 62%,#186aab),#0d3b86 68%);border:2px solid #abedff69;border-radius:1.45em;box-shadow:inset 0 4px #fff2,0 4px 0 #03194988}
+.meta{justify-content:space-between;gap:.35em;line-height:1.1}
+.meta>span{margin-left:.27em;color:#ccf6ff;margin-right:auto}
+#ward.haven .meta button{padding:.52em .74em;font-size:.9em}
+#ward.haven button.heart{font:900 1.45em/1 system-ui;color:#ffe573;padding:.2em .38em;border-radius:45%}
+#ward.haven #tryOn,.micon{min-height:0;width:100%;height:100%;position:relative;display:grid;place-items:center}
+#ward.haven #tryOn canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.micon :is(img,svg){position:absolute;width:90%;height:93%;object-fit:contain;filter:drop-shadow(0 12px 13px #040c35aa)}
+.micon.loading img{border-radius:1em}
+.mportframe{position:absolute;display:block;height:min(65%,21vw);aspect-ratio:1;border-radius:50%;border:.5em solid var(--trim);box-shadow:0 0 0 .7em var(--tone),0 0 2em var(--tone);overflow:hidden}
+#ward.haven .mportframe img{width:100%;height:100%;object-fit:cover;filter:none}
+.caption{padding:0 .28em .25em;text-align:center}
+#ward.haven .caption h2{font-size:1.7em;text-shadow:0 .08em #082d65}
+#ward.haven .caption p{font-size:.88em;line-height:1.2;text-wrap:balance}
+.choose{justify-content:center;gap:.5em;margin-top:.66em}
+#ward.haven .choose button{min-height:clamp(46px,8vh,112px);padding:.48em .73em}
+#ward.haven .choose .main{flex:1;font-size:1.24em}
+#ward.haven .choose .secondary{background:#662bbc;color:#fff0a3;border-color:#e8a2ff}
+.choose .bu{width:1.6em}
+.mscroll{overflow:auto;overscroll-behavior:contain;padding:0 .45em 1em;touch-action:pan-y}
+#ward.haven .mscroll button,#ward.haven .sheet button{touch-action:pan-y}
+.sectionTitle{justify-content:space-between;margin:.35em 0 1em}
+.msets,.mfree,.mkits,.mjournal,.micons,.catgrid{display:grid;gap:var(--gap);grid-template-columns:repeat(3,minmax(0,1fr))}
+.mfree{grid-template-columns:repeat(auto-fit,minmax(min(17em,100%),1fr))}
+.mset,.mfree>div,.mcoin,.mjournal>div,.mkit,.sheet{border-radius:1.2em;border:2px solid #a2dfff66;padding:1.12em;background:linear-gradient(135deg,#1564a6,#0a265e);box-shadow:0 5px 0 #03123570}
+.mset,.mfree>div,.mcoin{display:flex;flex-direction:column;gap:.66em}
+.mset{background:linear-gradient(#05183364,#061c3bdd 40%,#08142a),var(--art) center/cover;border-top:5px solid var(--tone)}
+.micons{gap:.44em}
+#ward.haven .micons button,#ward.haven .mtrophies button{flex-direction:column;font-size:.8em;padding:.42em;gap:.4em}
+.micons :is(svg,img){width:min(100%,10vh);aspect-ratio:1;object-fit:cover;border-radius:.9em}
+.mset button.main,.mfree button.main:first-of-type{margin-top:auto}
+.mkits{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mkit,.mfaces,.mrecord,.mtrophies{display:flex;align-items:center;gap:.6em}
+.mkit{flex-wrap:wrap}
+.mkit strong{font:1.18em Deck;flex:1}
+.mfaces{order:3;width:100%;height:4em;font:600 .94em system-ui;color:#cee5fb}
+#ward.haven :is(.mfaces,.mtrophies) :is(img,.tile,.axe,.seal,svg){display:block;height:auto;width:min(5vw,4.4em);aspect-ratio:1;object-fit:cover;border-radius:.65em}
+.mjournal{grid-template-columns:1fr 1.34fr;align-items:start}
+.mcoin,.mfree>div{text-align:center;background:radial-gradient(ellipse at top,#1389c7,#061e5f);padding:1.5em}
+.mfree>div:nth-child(2){background:radial-gradient(ellipse at top,#ac60f1,#310ca6)}
+.mcoin>img,.mfree .bu{width:min(22vh,11em);height:min(22vh,11em);align-self:center;filter:drop-shadow(0 .4em .4em #05063965)}
+.mtrophies{justify-content:center;flex-wrap:wrap}
+.mrecord{border-bottom:1px solid #70c5fa44;justify-content:space-between;padding:1em .3em;font:650 .95em system-ui}
+.mrecord b{color:#ffec8b}
+.mrecord>div{margin-right:auto}
+.mrecord small{display:block;color:#9adfff}
+.mjournal .mrecord:last-of-type{margin-bottom:1em}
+/* Confirmation sheets and categories */
+.mdialog{position:absolute;inset:0;display:grid;place-items:center;background:#010b29cf;z-index:6;overflow:auto;padding:1em;touch-action:pan-y}
+.sheet{text-align:center;width:min(96%,33em);background:radial-gradient(ellipse at 50% -20%,#23a1ea,#11438b 56%,#071d59);border-color:#89dfff;animation:chestEnter .22s both}
+.sheet.largeSheet{width:min(97%,53em)}
+.explain{font:650 1em/1.36 system-ui;color:#e5f6ff;margin:1em auto;overflow-wrap:anywhere}
+.responses{justify-content:center;flex-wrap:wrap}
+.responses button{flex:auto;min-height:48px}
+.mmedal{display:flex;justify-content:center;margin:0 auto 1em}
+#ward.haven .mmedal :is(img,.tile,.axe,svg,.bu,.seal){display:block;width:min(22vh,11em);height:auto;object-fit:cover;aspect-ratio:1;border-radius:.9em;filter:drop-shadow(0 10px 22px #03255587)}
+.fields{display:grid;gap:.7em}
+.fields :is(input,select){padding:.76em 1em;border-radius:.8em;font:inherit;color:#fff;background:#051c50;border:2px solid #8bd6ff77;width:100%}
+.fields input::placeholder{color:#b1d9ff}
+.catgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:.6em}
+#ward.haven .catgrid button{justify-content:flex-start;padding:.38em .47em;gap:.52em;font:clamp(13px,1.32vw,26px) Deck}
+#ward.haven .catgrid :is(.tile,.axe,img,.seal,svg){width:clamp(36px,6.5vh,94px);height:clamp(36px,6.5vh,94px);border-radius:.66em;object-fit:cover;flex:none}
+#mNotice:not(:empty){position:absolute;bottom:18%;left:50%;translate:-50% 0;z-index:9;padding:.9em 1.64em;border:2px solid #c8ffff;border-radius:1em;background:#031942ef;box-shadow:0 6px 16px #03122b77;pointer-events:none}
+@keyframes chestEnter{from{opacity:.2;transform:scale(.88) translateY(9px)}}
+@media(max-width:960px){
+ #ward.haven{font-size:14px}
+ #ward.haven .destinations button{font-size:1.52vw}
+ #ward.haven .topdeck{font-size:1.53vw}
+ #ward.haven .tools button{font-size:1.54vw;gap:.28em;padding:.35em}
+ .msets,.mkits{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .catgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #ward.haven .deckPages{font-size:1.43vw}
+ #ward.haven .counter{display:none}
+ #ward.haven .choose button{font-size:.98em;padding:.39em}
+ #ward.haven .caption h2{font-size:1.34em}
+}
+#ward.haven.short{font-size:13px}
+#ward.haven.short .caption p{font-size:12px}
+#ward.haven.short .choose button{min-height:37px}
+#ward.haven.short .inspector{padding:.54em}
+#ward.haven.short .meta{font-size:.9em}
+#ward.haven.narrow .topdeck{display:grid;grid-template-columns:1fr 2fr;grid-template-rows:39px 50px;font-size:14px;gap:6px;padding:6px}
+#ward.haven.narrow .topdeck .bu{width:min(6.8vw,32px)}
+#ward.haven.narrow .destinations{grid-row:2;grid-column:1/-1}
+#ward.haven.narrow .destinations button{font-size:clamp(12px,3.45vw,20px);gap:.22em;padding:.26em}
+#ward.haven.narrow .shelf{display:block;height:var(--body)}
+#ward.haven.narrow .library{height:100%}
+#ward.haven.narrow .tools button{font-size:clamp(12px,3.18vw,18px);padding:.24em}
+#ward.haven.narrow .tools :is(.bu,.tile,.seal,.axe,svg,img){width:min(7vw,42px);height:min(7vw,42px)}
+#ward.haven.narrow .deckPages{font-size:clamp(12px,3.3vw,18px)}
+#ward.haven.narrow .deckPages .rate{display:none}
+#ward.haven.narrow .shelf:not(.focusPhone) #mDetail,#ward.haven.narrow .focusPhone .library{display:none}
+#ward.haven.narrow #mDetail{height:100%}
+#ward.haven.narrow .choose button{font-size:1.14em;min-height:50px}
+#ward.haven.narrow .caption h2{font-size:1.7em}
+#ward.haven.narrow .caption p{font-size:1.05em}
+#ward.haven.narrow :is(.mjournal,.mkits,.msets,.mfree){grid-template-columns:1fr}
+#ward.haven.narrow .catgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#ward.haven.narrow .catgrid button{flex-direction:column}
+#ward.haven.narrow .mportframe{height:min(62%,45vw)}
+#ward.haven.narrow .mfaces :is(.seal,img,svg,.tile,.axe){width:10vw}
+@media(max-width:365px){
+ #ward.haven.narrow .tools .find .bu{display:none}
+ #ward.haven.narrow .tools button{font-size:11px}
+ #ward.haven.narrow .destinations button{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#ward.haven *{animation:none!important;transition:none!important}}
+.seal.goods{background-image:url(assets/goods.png)}
+.micon>.seal,.emptyPoster .seal{position:absolute;aspect-ratio:1;width:min(77%,37vh);border-radius:21%;box-shadow:0 7px 35px #03204089}
+.emptyPoster{height:100%;position:relative;display:grid;place-items:center}
+#ward.haven .micons .seal{width:min(100%,10vh);border-radius:.7em}
+#ward.haven .deckPages .how{color:#ffec88}
+#ward.haven .tools button span{line-height:1}
+#ward.haven .destinations button span{white-space:nowrap}
+#ward.haven .micon.track>.seal{animation:recordBob 2.3s infinite alternate ease-in-out}
+@keyframes recordBob{from{transform:rotate(-5deg)}to{transform:rotate(5deg) translateY(-4%)}}
+#ward.haven .pillNote{color:#ffef90}
+#ward.haven .blank h2{font-size:1.36em;text-align:center}
+#ward.haven.narrow .artbox img{object-fit:contain;background:radial-gradient(ellipse,#1382cf,#051841)}
+#ward.haven.narrow .micon>.seal{width:auto;height:min(88%,64vw)}
+@media(max-height:400px) and (orientation:landscape){
+ #ward.haven .tools .bu{width:24px;height:24px}
+ #ward.haven .meta>span{font-size:11px}
+ #ward.haven .choose button{font-size:12px}
+ #ward.haven .caption p{font-size:11px}
+ #ward.haven .meta button{padding:.2em .44em}
+}
+@media(max-height:540px) and (max-width:639px) and (orientation:landscape){
+ #ward.haven.narrow .inspector{grid-template-rows:auto minmax(0,1fr);grid-template-columns:40% 1fr}
+ #ward.haven.narrow .meta{grid-column:1/-1}
+ #ward.haven.narrow .caption{align-self:center;font-size:12px}
+ #ward.haven.narrow .choose button{font-size:12px;min-height:38px}
+}
+#seasonBook{width:min(1160px,95vw);overflow:auto;touch-action:pan-y}
+#seasonBook .s2rewards button{border-width:2px;border-radius:1em;align-items:center;text-align:center;background:linear-gradient(160deg,#155193,#0c2250);font-size:clamp(15px,1.16vw,22px)}
+#seasonBook .s2rewards .tile{display:block;width:min(10vw,12vh);border-radius:22%}
+#seasonBook .s2rewards :is(span,small){font-size:.83em}
+#seasonBook .s2rewards strong{color:#ffe97d;margin-top:auto}
+#seasonPanel #seasonBody{touch-action:pan-y;overscroll-behavior:contain}
+#seasonPanel #rewardsLine{touch-action:pan-x}
+#seasonPanel header nav button .bu{width:1.85em}
+#seasonPanel #seasonClose{min-width:44px;min-height:44px}
+#seasonPanel :is(.quest-card,.quest-bonus) button:enabled{color:#092657;background:linear-gradient(#fff793,#ffd035);border-color:#fff274}
+@media(min-width:980px) and (min-height:590px){
+ #seasonPanel header nav button,#seasonPanel #seasonClose{font-size:clamp(16px,min(1.45vw,2.56vh),30px);gap:.5em;padding:.44em .84em;border-radius:.8em}
+ #seasonPanel .quest-card,#seasonPanel .quest-bonus{gap:1em;padding:.74em 1em;border:1px solid #79d7ff70;font-size:clamp(18px,2.5vh,32px);background:linear-gradient(155deg,#13518a,#0a2862)}
+ #seasonPanel .quest-copy small,#seasonPanel .quest-copy span{font-size:.76em}
+ #seasonPanel :is(.quest-card,.quest-bonus) .tile{width:3.75em;border-radius:.8em}
+ #seasonPanel #rewardsLine{--count:5}
+ #seasonPanel #rewardsLine button{border-radius:.86em}
+}
+@media(max-width:800px),(max-height:520px){
+ #seasonPanel header nav button .bu{display:none}
+ #seasonBook .s2rewards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #seasonBook .s2rewards .tile{width:62px}
+}
+#ward.haven .goods:is(.wake,.victory,.frame,.land).palette1{filter:hue-rotate(165deg)}
+#ward.haven .goods:is(.wake,.victory,.frame,.land).palette2{filter:hue-rotate(255deg)}
+#ward.haven .topdeck,#ward.haven .deckPages,#ward.haven .tools{overflow:visible}
